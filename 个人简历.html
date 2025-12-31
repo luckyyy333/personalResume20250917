@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨莹莹的个人简历</title>
+    <style>
+        /* 全局样式重置与基础配置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", "Microsoft YaHei", sans-serif;
+        }
+
+        :root {
+            /* 主题色变量，方便统一修改 */
+            --primary-color: #1a73e8;
+            --secondary-color: #f5f7fa;
+            --text-dark: #202124;
+            --text-gray: #5f6368;
+            --border-color: #dadce0;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            padding: 20px 10px;
+            line-height: 1.7;
+        }
+
+        /* 简历网页主体容器（响应式） */
+        .resume-web-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px var(--shadow-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .resume-web-container:hover {
+            box-shadow: 0 6px 20px var(--shadow-color);
+        }
+
+        /* 头部区域：头像+身份信息（网页式布局） */
+        .resume-header {
+            padding: 40px 30px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #4285f4 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        /* 头像容器（网页端精致化样式） */
+        .avatar-wrapper {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .avatar-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 头部信息样式 */
+        .header-info {
+            flex: 1;
+        }
+
+        .header-info h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .header-info .job-tag {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item i {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* 简历主体内容区域（模块化网页展示） */
+        .resume-main {
+            padding: 30px;
+        }
+
+        /* 模块通用样式（网页式卡片模块） */
+        .resume-module {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .resume-module:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .module-title {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .module-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .module-content {
+            padding-left: 16px;
+        }
+
+        /* 模块内容占位样式（仅框架，无具体内容） */
+        .content-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .content-item:hover {
+            background-color: #f0f4fc;
+            transform: translateY(-2px);
+        }
+
+        .item-title {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .item-content {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* 技能模块特殊布局（网页式流式布局） */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background-color: #e8f0fe;
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        /* 响应式适配（网页核心特性，适配不同设备） */
+        @media (max-width: 768px) {
+            .resume-header {
+                padding: 30px 20px;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .contact-list {
+                justify-content: center;
+            }
+
+            .resume-main {
+                padding: 20px;
+            }
+
+            .module-title {
+                font-size: 20px;
+            }
+
+            .avatar-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .resume-header {
+                gap: 20px;
+            }
+
+            .header-info h1 {
+                font-size: 26px;
+            }
+
+            .contact-list {
+                gap: 10px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skill-list {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-web-container">
+        <!-- 头部：头像+核心身份信息（网页式展示） -->
+        <div class="resume-header">
+            <div class="avatar-wrapper">
+                <!-- 替换此处 src 为你的头像图片路径（本地/网络URL均可） -->
+                <img src="mammal_bg.jpg" alt="个人头像">
+            </div>
+            <div class="header-info">
+                <h1>杨莹莹</h1>
+                <div class="job-tag">知远山而前行</div>
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <span>联系电话</span>
+                        <span>13502747217</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>邮箱</span>
+                        <span>2225151601@qq.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>所在地</span>
+                        <span>广东 珠海</span>
+                    </div>
+                    <div class="contact-item">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主体内容：模块化网页展示（仅框架，无具体简历内容） -->
+        <div class="resume-main">
+            <!-- 模块1：教育背景（网页式卡片模块） -->
+            <div class="resume-module">
+                <div class="module-title">教育背景</div>
+                <div class="module-content">
+                    <div class="content-item">
+                        <div class="item-title">广东科学技术职业学院-人工智能技术应用专业</div>
+                        <div class="item-meta">
+                            <span>2024.09-2027.06</span>
+                            <span>珠海</span>
+                        </div>
+                        <div class="item-content">
+                        </div>
+                    </div>
+                    <!-- 可复制多个 content-item 增加多条教育经历 -->
+                </div>
+            </div>
+
+
+            <!-- 模块3：专业技能（网页式流式标签布局） -->
+            <div class="resume-module">
+                <div class="module-title">专业技能</div>
+                <div class="module-content skill-list">
+                    <div class="skill-tag">[HTML5、CSS3]</div>
+                    <div class="skill-tag">[JavaScript]</div>
+                    <div class="skill-tag">[Vue.js 框架]</div>
+                    <!-- 可复制多个 skill-tag 增加更多技能 -->
+                </div>
+            </div>
+
+            <!-- 模块4：自我评价/个人简介（网页式文本模块） -->
+            <div class="resume-module">
+                <div class="module-title">自我评价</div>
+                <div class="module-content">
+                    <div class="content-item">
+                        <div class="item-content">
+                            代码爱好者
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
